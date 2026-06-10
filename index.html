@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Francesco Aloisi — Dove si ferma la luce</title>
+<meta name="description" content="I romanzi di Francesco Aloisi su Amazon — Italiano, Español, English, Deutsch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0d1a25;        /* notte oceanica */
+    --deep:#122433;         /* blu profondo */
+    --beam:#e8a84c;         /* ambra del faro */
+    --sand:#f1e8d8;         /* sabbia chiara */
+    --mist:#9db3c0;         /* foschia */
+    --line:rgba(241,232,216,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--night);
+    color:var(--sand);
+    font-family:'Source Sans 3',system-ui,sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* ---------- header con fascio del faro ---------- */
+  header{
+    width:100%;
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+    padding:64px 24px 40px;
+    background:linear-gradient(180deg,#0a141d 0%,var(--night) 100%);
+  }
+  .beam{
+    position:absolute;
+    top:-40%;
+    left:-30%;
+    width:55%;
+    height:180%;
+    background:linear-gradient(90deg,transparent 0%,rgba(232,168,76,.10) 35%,rgba(232,168,76,.22) 50%,rgba(232,168,76,.10) 65%,transparent 100%);
+    transform:skewX(-18deg);
+    animation:sweep 14s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes sweep{
+    0%,100%{transform:translateX(-20%) skewX(-18deg);opacity:.55}
+    50%{transform:translateX(240%) skewX(-18deg);opacity:.9}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .beam{animation:none;opacity:.4;left:30%}
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--mist);
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:clamp(34px,7vw,54px);
+    line-height:1.12;
+    letter-spacing:.01em;
+  }
+  h1 .light{color:var(--beam)}
+  .author{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(19px,4vw,24px);
+    color:var(--mist);
+    margin-top:14px;
+  }
+  .titles-alt{
+    margin-top:22px;
+    font-size:13.5px;
+    color:var(--mist);
+    line-height:1.7;
+  }
+  .titles-alt span{white-space:nowrap}
+  .titles-alt .dot{color:var(--beam);padding:0 .55em}
+
+  /* ---------- corpo ---------- */
+  main{
+    width:100%;
+    max-width:480px;
+    padding:8px 24px 24px;
+    text-align:center;
+  }
+  .welcome{
+    font-size:16px;
+    color:var(--sand);
+    line-height:1.6;
+    margin:26px 0 30px;
+  }
+  .market-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .market-list a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px 20px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--deep);
+    color:var(--sand);
+    text-decoration:none;
+    font-size:17px;
+    font-weight:600;
+    transition:border-color .25s,transform .25s,background .25s;
+  }
+  .market-list a:hover,.market-list a:focus-visible{
+    border-color:var(--beam);
+    transform:translateY(-2px);
+    background:#16293a;
+    outline:none;
+  }
+  .market-list a:focus-visible{box-shadow:0 0 0 3px rgba(232,168,76,.45)}
+  .flag{font-size:24px;line-height:1}
+  .market-name{flex:1;text-align:left}
+  .market-lang{font-size:13px;font-weight:400;color:var(--mist)}
+  .recommended{
+    border-color:var(--beam) !important;
+    background:#1a2c3d !important;
+    position:relative;
+  }
+  .recommended .badge{
+    position:absolute;
+    top:-10px;
+    right:14px;
+    background:var(--beam);
+    color:var(--night);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.06em;
+    padding:3px 10px;
+    border-radius:999px;
+  }
+
+  footer{
+    margin-top:auto;
+    padding:36px 24px 28px;
+    text-align:center;
+    font-size:13px;
+    color:var(--mist);
+    border-top:1px solid var(--line);
+    width:100%;
+  }
+  footer .place{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:15px;
+    margin-bottom:6px;
+    color:var(--sand);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="beam" aria-hidden="true"></div>
+  <p class="eyebrow">Francesco Aloisi</p>
+  <h1>Dove si ferma <span class="light">la luce</span></h1>
+  <p class="author">un romanzo · una novela · a novel · ein Roman</p>
+  <p class="titles-alt">
+    <span>Donde se detiene la luz</span><span class="dot">·</span><span>Where the Light Stops</span><span class="dot">·</span><span>Wo das Licht verstummt</span>
+  </p>
+</header>
+
+<main>
+  <p class="welcome" id="welcome">Scegli il tuo negozio Amazon per leggere il libro nella tua lingua.</p>
+
+  <ul class="market-list">
+    <li><a id="mkt-it" href="PLACEHOLDER_LINK_AMAZON_IT">
+      <span class="flag">🇮🇹</span>
+      <span class="market-name">Amazon.it <span class="market-lang">— Italiano</span></span>
+    </a></li>
+    <li><a id="mkt-es" href="PLACEHOLDER_LINK_AMAZON_ES">
+      <span class="flag">🇪🇸</span>
+      <span class="market-name">Amazon.es <span class="market-lang">— Español</span></span>
+    </a></li>
+    <li><a id="mkt-uk" href="PLACEHOLDER_LINK_AMAZON_UK">
+      <span class="flag">🇬🇧</span>
+      <span class="market-name">Amazon.co.uk <span class="market-lang">— English</span></span>
+    </a></li>
+    <li><a id="mkt-de" href="PLACEHOLDER_LINK_AMAZON_DE">
+      <span class="flag">🇩🇪</span>
+      <span class="market-name">Amazon.de <span class="market-lang">— Deutsch</span></span>
+    </a></li>
+    <li><a id="mkt-us" href="PLACEHOLDER_LINK_AMAZON_COM">
+      <span class="flag">🇺🇸</span>
+      <span class="market-name">Amazon.com <span class="market-lang">— English (US)</span></span>
+    </a></li>
+  </ul>
+</main>
+
+<footer>
+  <p class="place">Maspalomas · Gran Canaria</p>
+  <p>© 2026 Francesco Aloisi</p>
+</footer>
+
+<script>
+(function(){
+  var lang=(navigator.language||"en").slice(0,2).toLowerCase();
+  var map={it:"mkt-it",es:"mkt-es",de:"mkt-de",en:"mkt-uk"};
+  var welcome={
+    it:"Scegli il tuo negozio Amazon per leggere il libro nella tua lingua.",
+    es:"Elige tu tienda de Amazon para leer el libro en tu idioma.",
+    de:"Wähle deinen Amazon-Shop, um das Buch in deiner Sprache zu lesen.",
+    en:"Choose your Amazon store to read the book in your language."
+  };
+  var badge={it:"Consigliato",es:"Recomendado",de:"Empfohlen",en:"Recommended"};
+  var w=document.getElementById("welcome");
+  w.textContent=welcome[lang]||welcome.en;
+  var id=map[lang]||"mkt-uk";
+  var el=document.getElementById(id);
+  if(el){
+    el.classList.add("recommended");
+    var b=document.createElement("span");
+    b.className="badge";
+    b.textContent=badge[lang]||badge.en;
+    el.appendChild(b);
+    el.parentElement.parentElement.prepend(el.parentElement);
+  }
+})();
+</script>
+
+</body>
+</html>
